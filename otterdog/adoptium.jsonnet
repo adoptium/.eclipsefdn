@@ -410,7 +410,7 @@ orgs.newOrg('adoptium', 'adoptium') {
           restricts_pushes: true,
           blocks_creations: true,
           push_restrictions: [
-            "github-actions[bot]",
+            "github-actions",
           ],
         },
       ],
