@@ -408,7 +408,7 @@ orgs.newOrg('adoptium', 'adoptium') {
           allows_deletions: true,
           allows_force_pushes: false,
           restricts_pushes: true,
-          blocks_creations: true,
+          blocks_creations: false,
           push_restrictions: [
             "github-actions",
           ],
