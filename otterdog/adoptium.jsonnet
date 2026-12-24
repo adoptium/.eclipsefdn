@@ -19,7 +19,7 @@ local orgs = (import 'vendor/otterdog-defaults/otterdog-defaults.libsonnet') + {
 
 local newApiDeployEnvironment(name, branch) = orgs.newEnvironment(name) {
   deployment_branch_policy: "selected",
-  branch_policies+: ["branch:" + branch],
+  branch_policies+: [branch],
   reviewers+: ["@gdams", "@karianna"],
   prevent_self_review: true,
 };
