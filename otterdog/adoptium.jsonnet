@@ -17,6 +17,13 @@ local orgs = (import 'vendor/otterdog-defaults/otterdog-defaults.libsonnet') + {
   newBranchProtectionRule::newAdoptiumBranchProtectionRule
 };
 
+local newApiDeployEnvironment(name, branch) = orgs.newEnvironment(name) {
+  deployment_branch_policy: "selected",
+  branch_policies+: ["branch:" + branch],
+  reviewers+: ["@gdams", "@karianna"],
+  prevent_self_review: true,
+};
+
 local newTemurinRepo(repoName) = orgs.newRepo(repoName) {
   custom_properties+: {
     eclipse_project: "adoptium.temurin",
@@ -92,9 +99,7 @@ orgs.newOrg('adoptium', 'adoptium') {
     },
     orgs.newTeam('adoptium.net-collaborators') {
       members+: [
-        "adoptium-bot",
         "chrisguindon",
-        "eclipse-temurin-bot",
         "gdams",
         "hendrikebbers",
         "karianna",
@@ -280,8 +285,15 @@ orgs.newOrg('adoptium', 'adoptium') {
           value: "pass:bots/adoptium/azure/azure-tenant-id",
         },
       ],
+      environments+: [
+        newApiDeployEnvironment('production', 'production'),
+        newApiDeployEnvironment('staging', 'main'),
+      ],
       branch_protection_rules: [
         orgs.newBranchProtectionRule('production') {
+          requires_pull_request: true,
+          is_admin_enforced: true,
+          bypass_pull_request_allowances: [],
           required_approving_review_count: 1,
           required_status_checks+: [
             "Build (adoptium)",
@@ -289,6 +301,9 @@ orgs.newOrg('adoptium', 'adoptium') {
           ],
         },
         orgs.newBranchProtectionRule('main') {
+          requires_pull_request: true,
+          is_admin_enforced: true,
+          bypass_pull_request_allowances: [],
           required_approving_review_count: 1,
           required_status_checks+: [
             "Build (adoptium)",
@@ -328,14 +343,24 @@ orgs.newOrg('adoptium', 'adoptium') {
           value: "pass:bots/adoptium/azure/azure-tenant-id",
         },
       ],
+      environments+: [
+        newApiDeployEnvironment('production', 'production'),
+        newApiDeployEnvironment('staging', 'main'),
+      ],
       branch_protection_rules: [
         orgs.newBranchProtectionRule('production') {
+          requires_pull_request: true,
+          is_admin_enforced: true,
+          bypass_pull_request_allowances: [],
           required_approving_review_count: 1,
           required_status_checks+: [
             "build"
           ],
         },
         orgs.newBranchProtectionRule('main') {
+          requires_pull_request: true,
+          is_admin_enforced: true,
+          bypass_pull_request_allowances: [],
           required_approving_review_count: 1,
           required_status_checks+: [
             "build"
