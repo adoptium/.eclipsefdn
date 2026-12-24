@@ -99,9 +99,7 @@ orgs.newOrg('adoptium', 'adoptium') {
     },
     orgs.newTeam('adoptium.net-collaborators') {
       members+: [
-        "adoptium-bot",
         "chrisguindon",
-        "eclipse-temurin-bot",
         "gdams",
         "hendrikebbers",
         "karianna",
