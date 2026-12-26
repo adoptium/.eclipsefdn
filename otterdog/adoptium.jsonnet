@@ -20,8 +20,19 @@ local orgs = (import 'vendor/otterdog-defaults/otterdog-defaults.libsonnet') + {
 local newApiDeployEnvironment(name, branch) = orgs.newEnvironment(name) {
   deployment_branch_policy: "selected",
   branch_policies+: [branch],
-  reviewers+: ["@gdams", "@karianna"],
+  reviewers+: ["@adoptium/api-deployment-approvers"],
   prevent_self_review: true,
+  secrets+: [
+    orgs.newEnvSecret('AZURE_CLIENT_ID_OIDC') {
+      value: "pass:bots/adoptium/azure/azure-client-id-oidc",
+    },
+    orgs.newEnvSecret('AZURE_SUBSCRIPTION_ID') {
+      value: "pass:bots/adoptium/azure/azure-subscription-id",
+    },
+    orgs.newEnvSecret('AZURE_TENANT_ID') {
+      value: "pass:bots/adoptium/azure/azure-tenant-id",
+    },
+  ],
 };
 
 local newTemurinRepo(repoName) = orgs.newRepo(repoName) {
@@ -90,6 +101,14 @@ orgs.newOrg('adoptium', 'adoptium') {
     web_commit_signoff_required: false,
   },
   teams+: [
+    orgs.newTeam('api-deployment-approvers') {
+      description: "Approvers for API deployments",
+      members+: [
+        "gdams",
+        "johnoliver",
+        "karianna",
+      ],
+    },
     orgs.newTeam('adoptium.net') {
       members+: [
         "chrisguindon",
@@ -274,17 +293,9 @@ orgs.newOrg('adoptium', 'adoptium') {
       workflows+: {
         allowed_actions: "selected",
       },
-      secrets: [
-        orgs.newRepoSecret('AZURE_CLIENT_ID_OIDC') {
-          value: "pass:bots/adoptium/azure/azure-client-id-oidc",
-        },
-        orgs.newRepoSecret('AZURE_SUBSCRIPTION_ID') {
-          value: "pass:bots/adoptium/azure/azure-subscription-id",
-        },
-        orgs.newRepoSecret('AZURE_TENANT_ID') {
-          value: "pass:bots/adoptium/azure/azure-tenant-id",
-        },
-      ],
+      team_permissions+: {
+        'api-deployment-approvers': "push",
+      },
       environments+: [
         newApiDeployEnvironment('production', 'production'),
         newApiDeployEnvironment('staging', 'main'),
@@ -332,17 +343,9 @@ orgs.newOrg('adoptium', 'adoptium') {
       workflows+: {
         allowed_actions: "selected",
       },
-      secrets: [
-        orgs.newRepoSecret('AZURE_CLIENT_ID_OIDC') {
-          value: "pass:bots/adoptium/azure/azure-client-id-oidc",
-        },
-        orgs.newRepoSecret('AZURE_SUBSCRIPTION_ID') {
-          value: "pass:bots/adoptium/azure/azure-subscription-id",
-        },
-        orgs.newRepoSecret('AZURE_TENANT_ID') {
-          value: "pass:bots/adoptium/azure/azure-tenant-id",
-        },
-      ],
+      team_permissions+: {
+        'api-deployment-approvers': "push",
+      },
       environments+: [
         newApiDeployEnvironment('production', 'production'),
         newApiDeployEnvironment('staging', 'main'),
