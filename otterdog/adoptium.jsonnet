@@ -777,6 +777,18 @@ orgs.newOrg('adoptium', 'adoptium') {
       topics+: [
         "hacktoberfest"
       ],
+      environments+: [
+        orgs.newEnvironment('production') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["main"],
+          reviewers+: ["@adoptium/adoptium-temurin-project-leads"],
+          prevent_self_review: true,
+        },
+        orgs.newEnvironment('snapshots') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["main"],
+        },
+      ],
       custom_properties+: {
         eclipse_project: "adoptium.mc",
       },
