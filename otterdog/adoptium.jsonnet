@@ -692,14 +692,6 @@ orgs.newOrg('adoptium', 'adoptium') {
         "hacktoberfest",
         "installer"
       ],
-      secrets: [
-        orgs.newRepoSecret('ARTIFACTORY_PASSWORD') {
-          value: "pass:bots/adoptium/artifactory/password",
-        },
-        orgs.newRepoSecret('ARTIFACTORY_USER') {
-          value: "pass:bots/adoptium/artifactory/username",
-        },
-      ],
       environments+: [
         orgs.newEnvironment('production') {
           deployment_branch_policy: "selected",
@@ -784,14 +776,6 @@ orgs.newOrg('adoptium', 'adoptium') {
       has_wiki: false,
       topics+: [
         "hacktoberfest"
-      ],
-      secrets: [
-        orgs.newRepoSecret('ARTIFACTORY_PASSWORD') {
-          value: "pass:bots/adoptium/artifactory/password",
-        },
-        orgs.newRepoSecret('ARTIFACTORY_USER') {
-          value: "pass:bots/adoptium/artifactory/username",
-        },
       ],
       custom_properties+: {
         eclipse_project: "adoptium.mc",
