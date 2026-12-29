@@ -692,12 +692,12 @@ orgs.newOrg('adoptium', 'adoptium') {
         "hacktoberfest",
         "installer"
       ],
-      secrets: [
-        orgs.newRepoSecret('ARTIFACTORY_PASSWORD') {
-          value: "pass:bots/adoptium/artifactory/password",
-        },
-        orgs.newRepoSecret('ARTIFACTORY_USER') {
-          value: "pass:bots/adoptium/artifactory/username",
+      environments+: [
+        orgs.newEnvironment('production') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["master"],
+          reviewers+: ["@adoptium/adoptium-temurin-project-leads"],
+          prevent_self_review: true,
         },
       ],
       branch_protection_rules: [
@@ -777,12 +777,16 @@ orgs.newOrg('adoptium', 'adoptium') {
       topics+: [
         "hacktoberfest"
       ],
-      secrets: [
-        orgs.newRepoSecret('ARTIFACTORY_PASSWORD') {
-          value: "pass:bots/adoptium/artifactory/password",
+      environments+: [
+        orgs.newEnvironment('production') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["main"],
+          reviewers+: ["@adoptium/adoptium-mc-project-leads"],
+          prevent_self_review: true,
         },
-        orgs.newRepoSecret('ARTIFACTORY_USER') {
-          value: "pass:bots/adoptium/artifactory/username",
+        orgs.newEnvironment('snapshots') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["main"],
         },
       ],
       custom_properties+: {
