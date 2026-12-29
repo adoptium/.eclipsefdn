@@ -700,6 +700,14 @@ orgs.newOrg('adoptium', 'adoptium') {
           value: "pass:bots/adoptium/artifactory/username",
         },
       ],
+      environments+: [
+        orgs.newEnvironment('production') {
+          deployment_branch_policy: "selected",
+          branch_policies+: ["master"],
+          reviewers+: ["@adoptium/adoptium-temurin-project-leads"],
+          prevent_self_review: true,
+        },
+      ],
       branch_protection_rules: [
         orgs.newBranchProtectionRule('master'),
       ],
