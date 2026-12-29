@@ -781,7 +781,7 @@ orgs.newOrg('adoptium', 'adoptium') {
         orgs.newEnvironment('production') {
           deployment_branch_policy: "selected",
           branch_policies+: ["main"],
-          reviewers+: ["@adoptium/adoptium-temurin-project-leads"],
+          reviewers+: ["@adoptium/adoptium-mc-project-leads"],
           prevent_self_review: true,
         },
         orgs.newEnvironment('snapshots') {
